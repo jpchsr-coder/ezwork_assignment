@@ -13,13 +13,13 @@ const Card: React.FC<CardProps> = ({ card }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [title, setTitle] = useState(card.title);
 
-  const [{ isDragging }, drag] = useDrag({
+  const [{ isDragging }, drag] = useDrag(() => ({
     type: 'card',
     item: { id: card.id, columnId: card.columnId },
     collect: (monitor) => ({
       isDragging: monitor.isDragging(),
     }),
-  });
+  }));
 
   const handleDelete = () => {
     dispatch(deleteCard({ cardId: card.id, columnId: card.columnId }));
@@ -51,7 +51,7 @@ const Card: React.FC<CardProps> = ({ card }) => {
 
   return (
     <div
-      ref={drag}
+      ref={drag as unknown as React.Ref<HTMLDivElement>}
       className={`card ${isDragging ? 'dragging' : ''}`}
       style={{ opacity: isDragging ? 0.5 : 1 }}
     >

@@ -17,7 +17,7 @@ const Column: React.FC<ColumnProps> = ({ column }) => {
 
   const columnCards = column.cardIds.map((cardId) => cards[cardId]).filter(Boolean);
 
-  const [{ isOver }, drop] = useDrop({
+  const [{ isOver }, drop] = useDrop(() => ({
     accept: 'card',
     drop: (item: { id: string; columnId: string }) => {
       if (item.columnId !== column.id) {
@@ -32,7 +32,7 @@ const Column: React.FC<ColumnProps> = ({ column }) => {
     collect: (monitor) => ({
       isOver: monitor.isOver(),
     }),
-  });
+  }));
 
   const handleAddCard = () => {
     setIsAddingCard(true);
@@ -77,7 +77,7 @@ const Column: React.FC<ColumnProps> = ({ column }) => {
 
   return (
     <div
-      ref={drop}
+      ref={drop as unknown as React.Ref<HTMLDivElement>}
       className={`column ${isOver ? 'drag-over' : ''}`}
     >
       <div
